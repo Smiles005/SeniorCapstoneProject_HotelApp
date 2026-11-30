@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HotelManager</title>
+<style>
+  :root{--bg:#fff;--ink:#000;--panel:#d9d9d9;--slate:#c8d0da;--teal:#0090a8;--tealtxt:#fff;--red:#ff3131;--yel:#ffdd57;--grn:#00c060;--field:#e9ecef;--rowtxt:#000;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#16181b;--ink:#f2f2f2;--panel:#2b2e33;--slate:#3a4048;--field:#3a3f46}}
+  :root[data-theme="dark"]{color-scheme:dark;--bg:#16181b;--ink:#f2f2f2;--panel:#2b2e33;--slate:#3a4048;--field:#3a3f46}
+  html{scroll-padding-top:env(safe-area-inset-top,0px)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Century Gothic","Avenir Next",Futura,"Trebuchet MS",sans-serif}
+  .wrap{max-width:1240px;margin:0 auto;padding:16px 24px 40px}
+  header{display:flex;justify-content:space-between;align-items:flex-start}
+  h1{margin:0;font-family:"Arial Black","Archivo Black",Impact,sans-serif;font-weight:900;font-size:clamp(28px,4.4vw,44px);letter-spacing:.02em;transform:scaleX(1.12);transform-origin:left}
+  .user{width:72px;height:72px;border-radius:50%;background:var(--slate);border:0;color:var(--ink);font:inherit;font-size:19px;cursor:pointer}
+  .layout{display:flex;gap:24px;margin-top:20px;align-items:flex-start}
+  .rail{flex:none;width:66px;border:2px solid var(--ink);border-radius:12px;padding:16px 0;background:var(--bg)}
+  .rail button{display:block;width:100%;height:64px;border:2px solid var(--ink);border-width:2px 2px 0;background:var(--slate);color:var(--teal);font:700 26px "Century Gothic","Trebuchet MS",sans-serif;cursor:pointer}
+  .rail button:last-child{border-bottom-width:2px}
+  .rail button.on{background:var(--teal);color:var(--tealtxt)}
+  .rail button:focus-visible,.row:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.user:focus-visible,.hk:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  .main{flex:1;min-width:0;background:var(--panel);border:2px solid var(--ink);padding:18px 18px 36px;position:relative;min-height:560px}
+  .hk{position:relative;display:inline-block}
+  .hk>button{background:none;border:0;color:var(--ink);font:400 clamp(24px,3vw,32px) "Century Gothic","Trebuchet MS",sans-serif;cursor:pointer;padding:0}
+  .hk ul{display:none;position:absolute;z-index:5;margin:6px 0 0;padding:0;list-style:none;background:var(--bg);border:2px solid var(--ink);min-width:220px}
+  .hk.open ul{display:block}
+  .hk li{padding:10px 14px;cursor:pointer}
+  .hk li:hover{background:var(--slate)}
+  .tbl{margin:46px 0 0 60px;max-width:770px}
+  .head,.row{display:grid;grid-template-columns:190px 1fr}
+  .head{font-size:19px;padding:0 0 2px 0}
+  .list{border:3px solid var(--ink)}
+  .row{width:100%;text-align:left;border:0;border-top:3px solid var(--ink);color:var(--rowtxt);font:700 17px "Century Gothic","Trebuchet MS",sans-serif;padding:0 18px;align-items:center;cursor:pointer;transition:filter .12s}
+  .row:first-child{border-top:0}
+  .row:hover{filter:brightness(.93)}
+  .row.red{background:var(--red);height:96px}.row.yel{background:var(--yel);height:77px}.row.grn{background:var(--grn);height:86px}
+  .pad{min-height:560px}
+  .ftabs{display:flex;gap:4px;margin-bottom:-3px;position:relative;z-index:1}
+  .ftab{padding:9px 26px 8px;border:3px solid var(--ink);border-radius:14px 14px 0 0;background:var(--slate);color:var(--ink);font:400 17px "Century Gothic","Trebuchet MS",sans-serif;cursor:pointer}
+  .ftab.on{background:var(--panel);border-bottom-color:var(--panel);font-weight:700}
+  .ftab:not(.on):hover{filter:brightness(.94)}
+  .ftab:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+  .scrim.on{display:flex}
+  .win{width:min(740px,100%);max-height:92vh;overflow:auto;background:var(--bg);border:3px solid var(--ink);border-radius:26px;animation:pop .16s ease-out}
+  @keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){.win{animation:none}}
+  .bar{background:#000;color:#fff;border-radius:22px 22px 0 0;margin:0;padding:3px 24px 5px;font:900 15px "Arial Black",Impact,sans-serif;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center}
+  .bar button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+  .body{padding:22px 38px 34px}
+  .pill{display:inline-block;border-radius:30px;padding:12px 28px;font:700 22px "Century Gothic","Trebuchet MS",sans-serif;color:#000}
+  .pill.red{background:var(--red)}.pill.yel{background:var(--yel)}.pill.grn{background:var(--grn)}
+  .cols{display:flex;gap:22px;margin-top:14px;flex-wrap:wrap}
+  .cbox{flex:1 1 320px;min-height:240px;background:var(--slate);border-radius:26px;padding:20px 22px;font-size:22px}
+  .cbox h2{font:700 24px "Century Gothic","Trebuchet MS",sans-serif;margin:0 0 6px}
+  .cbox ul{margin:0;padding-left:24px}.cbox li{margin:2px 0}
+  .cbox input{width:calc(100% - 4px);background:transparent;border:0;border-bottom:1px dashed var(--ink);color:var(--ink);font:inherit;font-size:20px;margin-top:6px;padding:2px 0}
+  .side{display:flex;flex-direction:column;gap:20px;align-items:flex-start;flex:0 0 auto;width:250px}
+  .timer{display:flex;gap:12px;align-items:center}
+  .clock{width:178px;height:62px;border-radius:30px;background:#a8a8a8;display:grid;place-items:center;font-size:30px;color:#000}
+  .play{width:52px;height:52px;border-radius:50%;border:0;background:var(--slate);color:var(--ink);font-size:22px;cursor:pointer}
+  .btn{border:0;border-radius:30px;background:var(--teal);color:var(--tealtxt);font:700 20px "Century Gothic","Trebuchet MS",sans-serif;height:50px;width:148px;cursor:pointer}
+  .btn:hover{filter:brightness(1.1)}
+  .btn.grey{background:var(--slate);color:var(--ink);width:105px;height:42px}
+  .btn.sm{width:118px;height:42px}
+  .skip{position:relative}
+  .skip ul{display:none;position:absolute;left:0;top:54px;z-index:3;margin:0;padding:0;list-style:none;background:var(--bg);border:2px solid var(--ink);width:210px;font-size:16px}
+  .skip.open ul{display:block}
+  .skip li{padding:9px 12px;cursor:pointer}.skip li:hover{background:var(--slate)}
+  h2.wo{font:700 24px "Century Gothic","Trebuchet MS",sans-serif;margin:0 0 10px}
+  label{display:block;font-size:22px;margin:12px 0 4px}
+  .f{width:min(424px,100%);display:block;background:var(--field);border:2px solid var(--ink);color:var(--ink);font:inherit;font-size:17px;padding:8px;height:36px}
+  textarea.f{height:148px;resize:vertical}
+  .acts{display:flex;justify-content:flex-end;gap:14px;margin-top:-50px}
+  .hint{font-size:14px;margin:10px 0 0}
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#000;color:#fff;padding:12px 22px;border-radius:30px;font-size:16px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+  .toast.on{opacity:1}
+  .empty{margin:80px 0 0 60px;font-size:20px}
+  @media (max-width:760px){.layout{flex-direction:column}.rail{display:flex;width:auto;padding:8px 10px;gap:0}.rail button{border-width:2px 0 2px 2px;height:48px}.rail button:last-child{border-right-width:2px}.tbl{margin:30px 0 0}.head,.row{grid-template-columns:100px 1fr}.body{padding:18px 20px 28px}.acts{margin-top:14px}.side{width:100%}.empty{margin-left:0}.wrap{padding:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>HOTELMANAGER</h1><button class="user" aria-label="User menu" id="user">User</button></header>
+  <div class="layout">
+    <nav class="rail" aria-label="Sections" id="rail">
+      <button data-t="H" class="on" title="Housekeeping">H</button>
+      <button data-t="F" title="Front desk">F</button>
+      <button data-t="M" title="Maintenance">M</button>
+      <button data-t="I" title="Inventory">I</button>
+    </nav>
+    <main class="main" id="main"></main>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"><div class="win" id="win" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var rooms=[
+ {n:101,s:"red",c:["Replace sheets","Fridge needs to be cleaned"],home:"Fridge needs to be cleaned"},
+ {n:102,s:"yel",c:[],home:"N/A"},
+ {n:103,s:"yel",c:["Vacuum floor"],home:"Vacuum floor"},
+ {n:104,s:"grn",c:[],home:""}
+];
+function addRoom(n,s,c){rooms.push({n:n,s:s,c:c,home:c.length?c[c.length-1]:(s==="grn"?"":"N/A"),secs:0,t0:0,run:false})}
+addRoom(201,"red",["Replace towels"]);addRoom(202,"yel",[]);addRoom(203,"grn",[]);addRoom(204,"yel",["Restock minibar"]);
+addRoom(301,"yel",["Vacuum floor"]);addRoom(302,"grn",[]);addRoom(303,"red",["Bathroom needs deep clean"]);addRoom(304,"yel",[]);
+var floor=1;
+function floorTabs(){return '<div class="ftabs" role="tablist" aria-label="Floors">'+[1,2,3].map(function(f){return '<button class="ftab'+(f===floor?' on':'')+'" role="tab" aria-selected="'+(f===floor)+'" data-f="'+f+'">Floor '+f+'</button>'}).join("")+'</div>'}
+var REVIEW="Room awaiting review";var label={red:"Current Status",yel:"Current Status",grn:"Current Status"};
+var tab="H",open=null,timer=null,secs=0,lastRoom=null;
+var main=document.getElementById("main"),scrim=document.getElementById("scrim"),win=document.getElementById("win"),toast=document.getElementById("toast");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function say(m){toast.textContent=m;toast.classList.add("on");clearTimeout(say.t);say.t=setTimeout(function(){toast.classList.remove("on")},2200)}
+
+function home(){
+ main.innerHTML='<div class="hk" id="hk"><button aria-haspopup="true">Housekeeping Home <svg width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><path d="M0 0h34L17 16z" fill="currentColor"/></svg></button><ul><li>Housekeeping Home</li><li>Cleaning Schedule</li><li>Completed Rooms</li></ul></div>'+
+ '<div class="tbl"><div class="head"><span>Assigned Rooms</span><span>Comments</span></div>'+floorTabs()+'<div class="list">'+
+ rooms.filter(function(r){return Math.floor(r.n/100)===floor}).map(function(r){return '<button class="row '+r.s+'" data-n="'+r.n+'"><span>Room '+r.n+'</span><span>'+(r.home?'Comments: '+(r.home===REVIEW?'<i>'+esc(r.home)+'</i>':esc(r.home)):'')+'</span></button>'}).join("")+
+ '</div></div>';
+ main.querySelectorAll(".ftab").forEach(function(b){b.onclick=function(){floor=+b.dataset.f;home()}});
+ var hk=document.getElementById("hk");
+ hk.querySelector("button").onclick=function(e){e.stopPropagation();hk.classList.toggle("open")};
+ hk.querySelectorAll("li").forEach(function(li){li.onclick=function(){hk.classList.remove("open");if(li.textContent!=="Housekeeping Home")say(li.textContent+" is not part of this prototype")}});
+ main.querySelectorAll(".row").forEach(function(b){b.onclick=function(){showDetails(+b.dataset.n)}});
+}
+function stub(name){main.innerHTML='<div class="hk"><button style="cursor:default">'+name+'</button></div><p class="empty">This section is not part of the prototype yet. Choose H to return to Housekeeping.</p>'}
+function render(){if(tab==="H")home();else stub({F:"Front Desk Home",M:"Maintenance Home",I:"Inventory Home"}[tab])}
+
+document.getElementById("rail").onclick=function(e){var b=e.target.closest("button");if(!b)return;tab=b.dataset.t;this.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});render()};
+document.addEventListener("click",function(e){document.querySelectorAll(".open").forEach(function(o){if(!o.contains(e.target))o.classList.remove("open")})});
+document.getElementById("user").onclick=function(){say("Signed in as User")};
+
+function stopTimer(){clearInterval(timer);timer=null}
+function fmt(){return Math.floor(secs/60)+":"+("0"+secs%60).slice(-2)}
+function showDetails(n){
+ open=rooms.filter(function(r){return r.n===n})[0];stopTimer();if(lastRoom!==n){secs=0;lastRoom=n}
+ var items=open.c.map(function(c){return '<li>'+(c===REVIEW?'<i>'+esc(c)+'</i>':esc(c))+'</li>'}).join("");
+ win.innerHTML='<div class="bar"><span>ROOM DETAILS</span><button aria-label="Close" id="x">✕</button></div><div class="body">'+
+ '<span class="pill '+open.s+'" id="pill">'+label[open.s]+'</span>'+
+ '<div class="cols"><div class="cbox"><h2>Comments for Room '+open.n+':</h2><ul id="cl">'+items+'<li id="newli"><input id="nc" aria-label="Add a comment" placeholder="Add a comment" maxlength="80"></li></ul></div>'+
+ '<div class="side"><div class="timer"><div class="clock" id="clock">'+fmt()+'</div><button class="play" id="play" aria-label="Start timer">▶</button></div>'+
+ '<button class="btn" id="clean">Clean</button>'+
+ '<div class="skip" id="skip"><button class="btn" id="skipb">Skip ▾</button><ul><li>Guest requested privacy</li><li>Do not disturb sign</li><li>Return later</li></ul></div>'+
+ '<button class="btn" id="tk">Create Ticket</button></div></div></div>';
+ scrim.classList.add("on");
+ document.getElementById("x").onclick=closeWin;
+ document.getElementById("nc").onkeydown=function(e){if(e.key==="Enter"&&this.value.trim()){open.c.push(this.value.trim());open.home=open.c[open.c.length-1];showDetails(open.n);home();say("Comment added")}};
+ var play=document.getElementById("play");
+ play.onclick=function(){
+  var clock=document.getElementById("clock");
+  if(timer){stopTimer();play.textContent="▶";play.setAttribute("aria-label","Resume timer");return}
+  var start=Date.now()-secs*1000;
+  play.textContent="❚❚";play.setAttribute("aria-label","Pause timer");
+  timer=setInterval(function(){secs=Math.floor((Date.now()-start)/1000);clock.textContent=fmt()},200);
+ };
+ document.getElementById("clean").onclick=function(){open.s="yel";if(open.c.indexOf(REVIEW)<0)open.c.push(REVIEW);open.home=REVIEW;stopTimer();render();say("Room "+open.n+" marked clean");closeWin()};
+ var sk=document.getElementById("skip");
+ document.getElementById("skipb").onclick=function(e){e.stopPropagation();sk.classList.toggle("open")};
+ sk.querySelectorAll("li").forEach(function(li){li.onclick=function(){open.s="yel";open.c.push("Skipped: "+li.textContent);open.home="Skipped: "+li.textContent;render();say("Room "+open.n+" skipped");closeWin()}});
+ document.getElementById("tk").onclick=showOrder;
+}
+function showOrder(){
+ stopTimer();
+ win.innerHTML='<div class="bar"><span>SUBMIT WORK ORDER</span><button aria-label="Close" id="x">✕</button></div><div class="body" style="padding-top:12px">'+
+ '<h2 class="wo">Create Work Order for: Room '+open.n+'</h2>'+
+ '<label for="rq">Requestor</label><input class="f" id="rq" autocomplete="name">'+
+ '<label for="pr">Priority</label><select class="f" id="pr"><option value=""></option><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select>'+
+ '<label for="cat">Category</label><select class="f" id="cat"><option value=""></option><option>Appliance</option><option>Plumbing</option><option>Electrical</option><option>Furniture</option><option>Other</option></select>'+
+ '<label for="dt">Add Details:</label><textarea class="f" id="dt"></textarea><input type="file" id="fl" class="f" style="height:auto;margin-top:6px;width:min(424px,100%)" aria-label="Choose file">'+
+ '<p class="hint" id="err" style="color:#c00;min-height:20px"></p>'+
+ '<div class="acts"><button class="btn grey" id="cn">Cancel</button><button class="btn sm" id="sb">Submit</button></div></div>';
+ document.getElementById("x").onclick=closeWin;
+ document.getElementById("cn").onclick=function(){showDetails(open.n)};
+ document.getElementById("sb").onclick=function(){
+  var m=[];if(!rq.value.trim())m.push("Requestor");if(!pr.value)m.push("Priority");if(!cat.value)m.push("Category");
+  if(m.length){err.textContent="Please complete: "+m.join(", ");return}
+  open.c.push("Work order: "+cat.value+" ("+pr.value+")");
+  say("Work order submitted for Room "+open.n);showDetails(open.n);home();
+ };
+}
+function closeWin(){stopTimer();scrim.classList.remove("on");open=null;render()}
+scrim.onclick=function(e){if(e.target===scrim)closeWin()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&scrim.classList.contains("on"))closeWin()});
+render();
+</script>
+</body>
+</html>
