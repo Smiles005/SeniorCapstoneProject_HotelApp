@@ -1,14 +1,3 @@
-Basic Ideas
-Hotel App
-
-What Platforms? Ios, Android, Computer
-GitHub for Agile
-Git Extensions for Pull requests
-Teams For different aspects 
-Where is the data export from and what format will it be in.
-Ask About Payment
-
-
 Format
 Main
 	Payroll
