@@ -74,5 +74,25 @@ Main
 
 	User Roles that distinguish access with multiple roles
 	Allow role creaction and privilege assigned
-		
-	
+
+## Running the Front End
+
+The prototype UI lives in **`FrontEnd/`** (modular HTML/CSS/JS). It combines the expanded housekeeping prototype from `Housekeeping.html` (floor tabs, floors 1–3) with the maintenance work-order flows (browse, submit, edit, local demo persistence).
+
+`Housekeeping.html` is kept as a single-file snapshot; use **`FrontEnd/`** for day-to-day development and demos.
+
+From the `FrontEnd` directory/folder, start an HTTP server.  
+
+**Using Python:**
+```
+python3 -m http.server 8765  # run from FrontEnd
+```
+**Using JavaScript:**
+```
+# run once to install http-server
+npm install --global http-server 
+
+http-server . # run from FrontEnd
+# OR
+http-server . -c-1 # adding -c-1 disables caching
+```	
