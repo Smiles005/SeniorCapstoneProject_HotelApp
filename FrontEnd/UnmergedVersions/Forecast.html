@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HotelManager - Forecasting</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: #000;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .logo {
+    position: absolute;
+    top: 12px;
+    left: 7px;
+    margin: 0;
+    font-size: 30px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -1px;
+  }
+  .user {
+    position: absolute;
+    top: 32px;
+    right: 3.5%;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #cbd5df;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+  }
+  .page {
+    display: grid;
+    grid-template-columns: 66px minmax(0, 1fr);
+    gap: 24px;
+    margin: 119px 4.2% 24px 2%;
+  }
+  .nav {
+    align-self: start;
+    border: 2px solid #111;
+    border-radius: 11px;
+    overflow: hidden;
+    background: #cbd5df;
+  }
+  .nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 65px;
+    border-bottom: 2px solid #111;
+    color: #009db3;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+  }
+  .nav a:last-child { border-bottom: 0; }
+  .nav a.selected { background: #009db3; color: #000; }
+  main {
+    min-height: 650px;
+    padding: 28px 34px 32px;
+    border: 2px solid #111;
+    background: #d9d9d9;
+  }
+  .heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 29px;
+    font-weight: 400;
+  }
+  .heading select, input, .field select {
+    height: 36px;
+    border: 1px solid #555;
+    border-radius: 0;
+    background: #e9edef;
+    padding: 6px 9px;
+    font: inherit;
+  }
+  .heading select { min-width: 170px; }
+  .week-control { display: flex; align-items: center; gap: 10px; }
+  .content {
+    width: min(100%, 900px);
+    margin: 0 auto;
+  }
+  .section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 30px;
+    margin: 0 0 0;
+    padding: 0 0 5px;
+    font-size: 18px;
+    font-weight: 400;
+  }
+  .forecast-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 2px solid #111;
+    font-size: 15px;
+  }
+  .forecast-table th, .forecast-table td {
+    border: 2px solid #111;
+    padding: 17px 16px;
+    text-align: left;
+  }
+  .forecast-table th {
+    background: #d9d9d9;
+    font-weight: 400;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .forecast-table td { font-weight: 700; }
+  .forecast-table td.status-low { background: #ffdf58; } 
+  .forecast-table td.status-normal { background: #08bd68; }  
+  .forecast-table td.status-busy { background: #ff3035; }
+  .forecast-table td.num { text-align: center; } 
+  .below {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 28px;
+  }
+  .panel {
+    background: #fff;
+    border: 2px solid #111;
+    padding: 16px 18px 18px;
+  }
+  .panel h2 {
+    margin: 0 0 15px;
+    font-size: 19px;
+    font-weight: 700;
+  }
+  .inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px 16px;
+  }
+  .field label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+  }
+  .field input { width: 100%; }
+  .days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+  }
+  .days .field label { font-size: 12px; }
+  .days .field input { min-width: 0; padding: 6px 5px; }
+  .buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 17px;
+  }
+  button {
+    min-width: 105px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 24px;
+    background: #009db3;
+    color: #000;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  button:hover { background: #008da2; }
+  button.cancel { background: #cbd5df; }
+  .note { margin: 12px 0 0; font-size: 13px; }
+  #message { display: none; font-size: 13px; font-weight: 700; margin-top: 10px; }
+  @media (max-width: 850px) {
+    .page { grid-template-columns: 56px 1fr; gap: 12px; margin-left: 12px; margin-right: 12px; }
+    main { padding: 20px 14px; }
+    .below { grid-template-columns: 1fr; }
+    .days { grid-template-columns: repeat(4, 1fr); }
+    .forecast-table { font-size: 12px; }
+    .forecast-table th, .forecast-table td { padding: 10px 7px; }
+  }
+  @media (max-width: 560px) {
+    .logo { font-size: 22px; }
+    .user { width: 50px; height: 50px; top: 16px; right: 14px; font-size: 13px; }
+    .page { display: block; margin-top: 88px; }
+    .nav { display: flex; margin-bottom: 12px; }
+    .nav a { flex: 1; height: 44px; border-bottom: 0; border-right: 1px solid #111; font-size: 17px; }
+    .nav a:last-child { border-right: 0; }
+    .heading { align-items: flex-start; flex-direction: column; }
+    .week-control { flex-wrap: wrap; }
+    main { min-height: 0; }
+    .forecast-table th, .forecast-table td { padding: 8px 4px; font-size: 10px; }
+    .inputs { grid-template-columns: 1fr; }
+    .days { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+  <h1 class="logo">HOTELMANAGER</h1>
+  <div class="user">User</div>
+
+  <div class="page">
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#" title="Home">H</a>
+      <a href="#" title="Housekeeping">E</a>
+      <a href="#" title="Maintenance">M</a>
+      <a href="#" class="selected" title="Forecasting" aria-current="page">F</a>
+      <a href="#" title="Inventory">I</a>
+    </nav>
+
+    <main>
+      <div class="heading">
+        <h1>Forecasting Home ▼</h1>
+        <div class="week-control">
+          <label for="week">Week starting</label>
+          <input type="date" id="week" value="2026-11-23">
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="section-title">
+          <span>Daily Forecast</span>
+          <span>Expected Rooms and Guests</span>
+        </div>
+        <table class="forecast-table">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Expected Guests</th>
+              <th>Rooms Occupied</th>
+              <th>Occupancy</th>
+              <th>Staff Needed</th>
+            </tr>
+          </thead>
+          <tbody id="forecastRows">
+            <tr><td>Monday</td><td class="num">48</td><td class="num">24</td><td class="num status-low">48%</td><td class="num">3</td></tr>
+            <tr><td>Tuesday</td><td class="num">62</td><td class="num">31</td><td class="num status-normal">62%</td><td class="num">4</td></tr>
+            <tr><td>Wednesday</td><td class="num">74</td><td class="num">37</td><td class="num status-normal">74%</td><td class="num">5</td></tr>
+            <tr><td>Thursday</td><td class="num">68</td><td class="num">34</td><td class="num status-normal">68%</td><td class="num">5</td></tr>
+            <tr><td>Friday</td><td class="num">88</td><td class="num">44</td><td class="num status-busy">88%</td><td class="num">6</td></tr>
+            <tr><td>Saturday</td><td class="num">96</td><td class="num">48</td><td class="num status-busy">96%</td><td class="num">6</td></tr>
+            <tr><td>Sunday</td><td class="num">72</td><td class="num">36</td><td class="num status-normal">72%</td><td class="num">5</td></tr>
+          </tbody>
+        </table>
+
+        <div class="below">
+          <section class="panel">
+            <h2>Forecast Settings</h2>
+            <div class="inputs">
+              <div class="field">
+                <label for="totalRooms">Total rooms</label>
+                <input type="number" id="totalRooms" min="1" value="50">
+              </div>
+              <div class="field">
+                <label for="guestsRoom">Guests per room</label>
+                <input type="number" id="guestsRoom" min="0.5" step="0.5" value="2">
+              </div>
+              <div class="field">
+                <label for="guestsStaff">Guests per staff member</label>
+                <input type="number" id="guestsStaff" min="1" value="16">
+              </div>
+            </div>
+            <p class="note">Change the numbers to update the weekly forecast.</p>
+          </section>
+
+          <section class="panel">
+            <h2>Edit Daily Guest Count</h2>
+            <div class="days">
+              <div class="field"><label for="mon">Mon</label><input id="mon" type="number" min="0" value="48"></div>
+              <div class="field"><label for="tue">Tue</label><input id="tue" type="number" min="0" value="62"></div>
+              <div class="field"><label for="wed">Wed</label><input id="wed" type="number" min="0" value="74"></div>
+              <div class="field"><label for="thu">Thu</label><input id="thu" type="number" min="0" value="68"></div>
+              <div class="field"><label for="fri">Fri</label><input id="fri" type="number" min="0" value="88"></div>
+              <div class="field"><label for="sat">Sat</label><input id="sat" type="number" min="0" value="96"></div>
+              <div class="field"><label for="sun">Sun</label><input id="sun" type="number" min="0" value="72"></div>
+            </div>
+            <p class="note">Enter the expected number of guests for each day.</p>
+          </section>
+        </div>
+
+        <div class="buttons">
+          <button class="cancel" id="reset" type="button">Reset</button>
+          <button id="update" type="button">Update Forecast</button>
+        </div>
+        <div id="message" role="status">Forecast updated.</div>
+      </div>
+    </main>
+  </div>
+
+<script>
+  const dayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const dayIds = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+  const sampleGuests = [48, 62, 74, 68, 88, 96, 72];
+
+
+  function updateForecast() {
+    const rooms = Math.max(1, Number(document.getElementById('totalRooms').value) || 50);
+    const guestsPerRoom = Math.max(0.5, Number(document.getElementById('guestsRoom').value) || 2);
+    const guestsPerStaff = Math.max(1, Number(document.getElementById('guestsStaff').value) || 16);
+    const values = dayIds.map(id => Math.max(0, Number(document.getElementById(id).value) || 0));
+
+    const rows = values.map((guests, i) => {
+      const occupied = Math.min(rooms, Math.ceil(guests / guestsPerRoom));
+      const occupancy = Math.round((occupied / rooms) * 100);
+      const staff = Math.ceil(guests / guestsPerStaff);
+      const rowClass = occupancy >= 85 ? 'busy' : occupancy < 60 ? 'low' : 'normal'; 
+      return `<tr>
+        <td>${dayNames[i]}</td>
+        <td class="num">${guests}</td>
+        <td class="num">${occupied}</td>
+        <td class="num status-${rowClass}">${occupancy}%</td>
+        <td class="num">${staff}</td>
+      </tr>`;
+    });
+    document.getElementById('forecastRows').innerHTML = rows.join('');
+    document.getElementById('message').style.display = 'block';
+  }
+
+  document.getElementById('update').addEventListener('click', updateForecast);
+  document.getElementById('reset').addEventListener('click', () => {
+    document.getElementById('totalRooms').value = 50;
+    document.getElementById('guestsRoom').value = 2;
+    document.getElementById('guestsStaff').value = 16;
+    dayIds.forEach((id, i) => document.getElementById(id).value = sampleGuests[i]);
+    document.getElementById('message').style.display = 'none';
+    updateForecast();
+  });
+</script>
+</body>
+</html>

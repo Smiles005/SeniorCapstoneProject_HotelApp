@@ -8,6 +8,7 @@ import {
   showWorkOrderEdit,
 } from "./views/work-orders.js";
 import { renderForecast } from "./views/forecast.js";
+import { renderDashboard } from "./views/dashboard.js";
 
 const main = document.getElementById("main");
 const rail = document.getElementById("rail");
@@ -18,7 +19,7 @@ const toast = document.getElementById("toast");
 const stored = loadState();
 let rooms = stored?.rooms ?? getInitialRooms();
 let workOrders = stored?.workOrders ?? getSeedWorkOrders();
-let tab = "H";
+let tab = "D";
 let openRoom = null;
 
 const timerState = { timer: null, secs: 0, lastRoom: null };
@@ -31,8 +32,26 @@ function onToast(message) {
   say(toast, message);
 }
 
+function navigateTab(next) {
+  tab = next;
+  rail.querySelectorAll("button").forEach((btn) => {
+    btn.classList.toggle("on", btn.dataset.t === next);
+  });
+  if (!scrim.classList.contains("on")) {
+    renderMain();
+  }
+}
+
 function renderMain() {
-  if (tab === "H") {
+  if (tab === "D") {
+    renderDashboard(main, {
+      rooms,
+      workOrders,
+      timerSecs: timerState.secs,
+      onNavigateTab: navigateTab,
+      onStub: onToast,
+    });
+  } else if (tab === "H") {
     renderHousekeepingHome(
       main,
       rooms,
@@ -43,10 +62,6 @@ function renderMain() {
     renderWorkOrdersBrowse(main, workOrders, openWorkOrderEditor);
   } else if (tab === "F") {
     renderForecast(main, onToast);
-  } else {
-    main.innerHTML = `
-      <p class="page-title">Dashboard Home</p>
-      <p class="empty">This section is not part of the prototype yet. Choose H for Housekeeping, F for Forecasting, or M for Work Orders.</p>`;
   }
 }
 

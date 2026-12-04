@@ -733,6 +733,111 @@ textarea.f {
   }
 }
 
+/* Dashboard (merged from dashboard.html) */
+.dash {
+  width: 100%;
+}
+
+.dash .page-title {
+  margin-bottom: 20px;
+}
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.dash-card {
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.dash-card h3 {
+  margin: 0 0 14px;
+  font: 700 19px "Century Gothic", "Trebuchet MS", sans-serif;
+}
+
+.dash-card p,
+.dash-card li {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.dash-card ul {
+  margin: 0 0 12px;
+  padding-left: 1.25rem;
+}
+
+.dash-chart-wrap {
+  width: 100%;
+  max-width: 240px;
+}
+
+.dash-chart {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  max-height: 240px;
+}
+
+.dash-big {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.1;
+  padding: 8px 14px;
+  border-radius: 10px;
+  display: inline-block;
+  color: #fff;
+}
+
+.dash-big.dash-yel {
+  background: #f59e0b;
+}
+
+.dash-snap {
+  display: inline-block;
+  padding: 8px 12px;
+  margin: 4px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.dash-snap.red {
+  background: var(--red);
+}
+
+.dash-snap.yel {
+  background: var(--yel);
+  color: #000;
+}
+
+.dash-snap.grn {
+  background: var(--grn);
+  color: #000;
+}
+
+.dash-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--teal);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.dash-link:hover {
+  filter: brightness(1.1);
+}
+
 /* Forecasting (merged from Forecast.html) */
 .fc-head {
   display: flex;
