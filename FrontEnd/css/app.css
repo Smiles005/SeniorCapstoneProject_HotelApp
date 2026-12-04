@@ -51,15 +51,19 @@ body {
 }
 
 .wrap {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 16px 24px 40px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 12px 4.2% 24px 2%;
+  min-height: 100vh;
 }
 
 header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
+  gap: 16px;
+  min-height: 72px;
 }
 
 h1 {
@@ -85,19 +89,20 @@ h1 {
 }
 
 .layout {
-  display: flex;
+  display: grid;
+  grid-template-columns: 66px minmax(0, 1fr);
   gap: 24px;
-  margin-top: 20px;
-  align-items: flex-start;
+  margin-top: clamp(16px, 2.5vw, 28px);
+  align-items: start;
 }
 
 .rail {
-  flex: none;
   width: 66px;
   border: 2px solid var(--ink);
-  border-radius: 12px;
-  padding: 16px 0;
-  background: var(--bg);
+  border-radius: 11px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--slate);
 }
 
 .rail button {
@@ -135,13 +140,13 @@ textarea:focus-visible,
 }
 
 .main {
-  flex: 1;
   min-width: 0;
+  width: 100%;
   background: var(--panel);
   border: 2px solid var(--ink);
-  padding: 18px 18px 36px;
+  padding: 28px 34px 32px;
   position: relative;
-  min-height: 560px;
+  min-height: max(650px, calc(100vh - 9.5rem));
 }
 
 .page-title {
@@ -189,14 +194,15 @@ textarea:focus-visible,
 }
 
 .tbl {
-  margin: 46px 0 0 60px;
-  max-width: 770px;
+  margin: 28px 0 0;
+  width: 100%;
+  max-width: none;
 }
 
 .head,
 .row {
   display: grid;
-  grid-template-columns: 190px 1fr;
+  grid-template-columns: minmax(140px, 16vw) 1fr;
 }
 
 .head {
@@ -589,8 +595,9 @@ textarea.f {
 }
 
 .empty {
-  margin: 80px 0 0 60px;
+  margin: 28px 0 0;
   font-size: 20px;
+  max-width: 52rem;
 }
 
 /* Work orders browse (FrontEnd-only; not in Housekeeping.html) */
@@ -600,8 +607,9 @@ textarea.f {
 
 .wo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 24px;
+  width: 100%;
 }
 
 .wo-card {
@@ -671,13 +679,13 @@ textarea.f {
 
 @media (max-width: 760px) {
   .layout {
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
 
   .rail {
     display: flex;
     width: auto;
-    padding: 8px 10px;
+    padding: 0;
     gap: 0;
   }
 
@@ -716,6 +724,203 @@ textarea.f {
   }
 
   .wrap {
-    padding: 12px;
+    padding: 12px 3.5% 20px 12px;
+  }
+
+  .main {
+    min-height: 0;
+    padding: 20px 16px 28px;
+  }
+}
+
+/* Forecasting (merged from Forecast.html) */
+.fc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.fc-week {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+}
+
+.fc-week .f {
+  width: auto;
+  min-width: 170px;
+}
+
+.fc-content {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.fc-section-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 30px;
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.fc-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  font-size: 15px;
+}
+
+.fc-table th,
+.fc-table td {
+  border: 2px solid var(--ink);
+  padding: 14px 16px;
+  text-align: left;
+}
+
+.fc-table th {
+  background: var(--panel);
+  font-weight: 400;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.fc-table td {
+  font-weight: 700;
+}
+
+.fc-num {
+  text-align: center;
+}
+
+.fc-status-low {
+  background: var(--yel);
+}
+
+.fc-status-normal {
+  background: var(--grn);
+}
+
+.fc-status-busy {
+  background: var(--red);
+}
+
+.fc-below {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.fc-panel {
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  padding: 16px 18px 18px;
+}
+
+.fc-panel h3 {
+  margin: 0 0 15px;
+  font: 700 19px "Century Gothic", "Trebuchet MS", sans-serif;
+}
+
+.fc-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px 16px;
+}
+
+.fc-field label {
+  display: block;
+  margin: 0 0 5px;
+  font-size: 14px;
+}
+
+.fc-field .f {
+  width: 100%;
+  min-width: 0;
+}
+
+.fc-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.fc-days .fc-field label {
+  font-size: 12px;
+}
+
+.fc-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+
+.fc-acts {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.fc-acts .btn {
+  width: auto;
+  min-width: 105px;
+  height: auto;
+  padding: 12px 20px;
+  border-radius: 24px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.fc-acts .btn.grey {
+  width: auto;
+  min-width: 105px;
+  height: auto;
+}
+
+@media (max-width: 850px) {
+  .fc-below {
+    grid-template-columns: 1fr;
+  }
+
+  .fc-days {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .fc-table {
+    font-size: 12px;
+  }
+
+  .fc-table th,
+  .fc-table td {
+    padding: 10px 7px;
+  }
+}
+
+@media (max-width: 560px) {
+  .fc-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .fc-days {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fc-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .fc-table th,
+  .fc-table td {
+    padding: 8px 4px;
+    font-size: 10px;
   }
 }

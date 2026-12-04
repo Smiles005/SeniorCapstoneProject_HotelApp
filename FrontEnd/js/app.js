@@ -7,6 +7,7 @@ import {
   showWorkOrderForm,
   showWorkOrderEdit,
 } from "./views/work-orders.js";
+import { renderForecast } from "./views/forecast.js";
 
 const main = document.getElementById("main");
 const rail = document.getElementById("rail");
@@ -40,14 +41,12 @@ function renderMain() {
     );
   } else if (tab === "M") {
     renderWorkOrdersBrowse(main, workOrders, openWorkOrderEditor);
+  } else if (tab === "F") {
+    renderForecast(main, onToast);
   } else {
-    const titles = {
-      F: "Front Desk Home",
-      I: "Inventory Home",
-    };
     main.innerHTML = `
-      <p class="page-title">${titles[tab] ?? "Section"}</p>
-      <p class="empty">This section is not part of the prototype yet. Choose H for Housekeeping or M for Work Orders.</p>`;
+      <p class="page-title">Dashboard Home</p>
+      <p class="empty">This section is not part of the prototype yet. Choose H for Housekeeping, F for Forecasting, or M for Work Orders.</p>`;
   }
 }
 
