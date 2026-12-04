@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InspectFlow Dashboard</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>InspectFlow Manager Dashboard</h1>
+    <nav>
+        <a href="manager.html">Manager</a>
+        <a href="inspector.html">Inspector</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="report.html">Report</a>
+        <a href="workorders.html">Work Orders</a>
+        <a href="forecast.html">Forecast</a>
+    </nav>
+</header>
+
+<main>
+
+
+<div class="dashboard-grid">
+
+    <div class="card">
+        <h3>Room Overview</h3>
+        <canvas id="myPieChart" style="width:100%;max-width:600px;"></canvas>
+        <script>
+            const ctx = document.getElementById('myPieChart').getContext('2d');
+            const myPieChart = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['Done', 'Waiting for Inspection', 'Needs Work'],
+                    datasets: [{
+                        data: [40, 30, 30],
+                        backgroundColor: ['green', 'yellow', 'red']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'top' },
+                        title: { display: true, text: 'Room Progress' }
+                    }
+                }
+            });
+        </script>
+
+    </div>
+
+
+
+    <div class="card">
+        <h3>Work Orders</h3>
+        <div class="big-number yellow">5</div>
+    </div>
+
+    <div class="card">
+        <h3>Room Snapshot</h3>
+
+        <div class="status red">101</div>
+        <div class="status yellow">102</div>
+        <div class="status green">103</div>
+        <div class="status red">201</div>
+    </div>
+
+    <div class="card">
+        <h3>Inspector Activity</h3>
+        <p>4 Rooms Assigned</p>
+        <p>Timer Running: 00:28:15</p>
+        <a href="inspector.html">View Inspection Dashboard</a>
+    </div>
+
+    <div class="card">
+        <h3>Recent Reports</h3>
+        <ul>
+            <li>Room 101 - Safety Issue</li>
+            <li>Room 204 - Maintenance</li>
+            <li>Room 102 - Cleanliness</li>
+        </ul>
+        <a href="report.html">View All Reports</a>
+    </div>
+
+    <div class="card">
+        <h3>Work Order Preview</h3>
+        <ul>
+            <li>WO#001 HVAC Repair</li>
+            <li>WO#002 Plumbing</li>
+            <li>WO#003 Light Fixture</li>
+        </ul>
+        <a href="workorders.html">Open Work Orders</a>
+    </div>
+
+    <div class="card">
+        <h3>Forecast</h3>
+        <p>7 Inspections Due Tomorrow</p>
+        <p>2 High Priority Alerts</p>
+        <a href="forecast.html">View Forecast</a>
+    </div>
+
+</div>
+
+</main>
+</body>
+</html>
