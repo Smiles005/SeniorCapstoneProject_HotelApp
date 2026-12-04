@@ -905,6 +905,12 @@ textarea.f {
   text-align: center;
 }
 
+.fc-status-low,
+.fc-status-normal,
+.fc-status-busy {
+  color: #000;
+}
+
 .fc-status-low {
   background: var(--yel);
 }
@@ -914,7 +920,8 @@ textarea.f {
 }
 
 .fc-status-busy {
-  background: var(--red);
+  /* Between --red and the old light pink: still reads as alert, easier on black text */
+  background: #eb5757;
 }
 
 .fc-below {
