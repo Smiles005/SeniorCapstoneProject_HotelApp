@@ -90,6 +90,7 @@ We are building an inclusive hotel management website for our client, a hotel ow
 	+ Establish various user roles for permissions purposes.
 - Dashboard
 	+ Create a comprehensive managerial dashboard that displays at least 3 different metrics and includes links to all relevant pages.
+	+ test commit
 
 This is a tentative list subject to change based on later design decision, requests from the client, and available development time.
 
