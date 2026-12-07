@@ -47,3 +47,18 @@ CREATE TABLE Housekeeper (
     perms varchar(255),
     CONSTRAINT fk_housekeeper_role FOREIGN KEY (role_id) REFERENCES role (role_id)
 );
+
+-- work orders
+CREATE TABLE work_order (
+    work_order_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    CONSTRAINT fk_create_by FOREIGN KEY (employee_id) REFERENCES Employee(employee_id),
+    CONSTRAINT fk_closed_by FOREIGN KEY (employee_id) REFERENCES Employee(employee_id),
+    room_number 	INT UNSIGNED NOT NULL,
+    urgent 			BOOLEAN NOT NULL,
+    date_created 	DATETIME NOT NULL,
+    date_closed 	DATETIME NOT NULL,
+    description 	TEXT NOT NULL,
+    file_upload 	MEDIUMBLOB, -- 16-ish megabyte blob for a photo of the problem (or something)
+    closing_notes 	TEXT,
+    state 			ENUM("open", "denied", "assigned","completed"), -- work order states
+);
