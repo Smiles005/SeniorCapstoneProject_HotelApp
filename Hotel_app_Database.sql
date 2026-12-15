@@ -47,3 +47,5 @@ CREATE TABLE Housekeeper (
     perms varchar(255),
     CONSTRAINT fk_housekeeper_role FOREIGN KEY (role_id) REFERENCES role (role_id)
 );
+
+-- Room Inspection. Iffy on this but should work I think maybe probably
